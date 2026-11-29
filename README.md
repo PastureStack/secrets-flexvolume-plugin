@@ -78,9 +78,12 @@ The repository-integrity workflow runs for pull requests, `main` pushes, and
 manual dispatch. It validates repository policy but does not publish or deploy
 runtime artifacts.
 
-## October 2026 security maintenance
+## Build security
 
-Maintained Go builds select the patched Go 1.27.3 compiler without raising the existing Go language requirement. Ubuntu build/runtime stages apply the checksum-pinned `ca-certificates 20260816ubuntu0.26.04.1` security package after their frozen APT baseline; the final trust store and installed version are verified. Release artifacts must pass the repository's existing checks before publication.
+Build and runtime versions are checksum-pinned in the build recipe. Release
+checks verify the actual executable dependencies, package inventory and SBOM;
+source declarations alone do not establish installed versions. Raw scan reports
+and the exact vendor-unfixed review ledger remain part of the release evidence.
 
 ## Full-severity release policy
 
